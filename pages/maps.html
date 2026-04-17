@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hospitales Córdoba</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="community.html">🏠 Home</a>
+      <a href="maps.html" class="active">🗺️ Maps</a>
+      <a href="hospitals.html">🏥 Hospital</a>
+      <a href="profile.html">👤 Profile</a>
+    </nav>
+
+    <h1>🏥 Hospitales Córdoba</h1>
+
+    <div class="controls">
+      <input type="text" id="busqueda" placeholder="Buscar hospital..." />
+
+      <select id="tipoFiltro">
+        <option value="todos">Todos</option>
+        <option value="publico">Público</option>
+        <option value="privado">Privado</option>
+      </select>
+
+      <button onclick="filtrar()">Filtrar</button>
+      <button onclick="obtenerUbicacion()">📍 Mi ubicación</button>
+    </div>
+
+    <p id="mensaje"></p>
+    <h3 id="cercano"></h3>
+
+    <div id="map"></div>
+
+    <div class="turnos">
+      <h3>📅 Sacar Turno</h3>
+      <select id="hospitalSelect"></select>
+      <input type="date" id="fecha" />
+      <input type="time" id="hora" />
+      <button onclick="reservarTurno()">Reservar</button>
+
+      <ul id="listaTurnos"></ul>
+    </div>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="../js/maps.js"></script>
+  </body>
+</html>

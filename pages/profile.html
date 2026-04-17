@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perfil de usuario</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="community.html">🏠 Home</a>
+      <a href="maps.html">🗺️ Maps</a>
+      <a href="hospitals.html">🏥 Hospital</a>
+      <a href="profile.html" class="active">👤 Profile</a>
+    </nav>
+
+    <label>Nombre:</label><br />
+    <input type="text" id="nombre" />
+    <p id="errorNombre" style="color: red"></p>
+
+    <label>Email:</label><br />
+    <input type="email" id="email" />
+    <p id="errorEmail" style="color: red"></p>
+
+    <label>Edad:</label><br />
+    <input type="number" id="edad" />
+    <p id="errorEdad" style="color: red"></p>
+
+    <label>Grupo sanguíneo:</label><br />
+    <select id="sangre">
+      <option value="">Seleccionar</option>
+      <option>A+</option>
+      <option>A-</option>
+      <option>B+</option>
+      <option>B-</option>
+      <option>O+</option>
+      <option>O-</option>
+      <option>AB+</option>
+      <option>AB-</option>
+    </select>
+    <p id="errorSangre" style="color: red"></p>
+
+    <label>Tipo de donante:</label><br />
+    <select id="donante">
+      <option value="">Seleccionar</option>
+      <option>Sangre</option>
+      <option>Órganos</option>
+      <option>Plaquetas</option>
+    </select>
+    <p id="errorDonante" style="color: red"></p>
+
+    <div id="permisoPadres" style="display: none">
+      <label>
+        <input type="checkbox" id="permiso" />
+        Tengo autorización de mis padres
+      </label>
+      <p id="errorPermiso" style="color: red"></p>
+    </div>
+
+    <br />
+    <button onclick="guardar()">Guardar</button>
+
+    <p id="mensaje"></p>
+    <script src="../js/profile.js"></script>
+  </body>
+</html>

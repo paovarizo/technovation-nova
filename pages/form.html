@@ -1,0 +1,369 @@
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Conexión Vital</title>
+
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        background-color: white;
+
+        /* Patrón de puntitos */
+        background-image: radial-gradient(white 1px, transparent 1px);
+        background-size: 30px 30px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        font-family: Arial;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Burbujas */
+      body::before,
+      body::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      body::before {
+        width: 200px;
+        height: 200px;
+        top: 40px;
+        left: 40px;
+      }
+
+      body::after {
+        width: 300px;
+        height: 300px;
+        bottom: 40px;
+        right: 40px;
+      }
+
+      /* Rectángulo blanco */
+
+      .contenedor {
+        background-color: white;
+        padding: 30px;
+        width: 350px;
+        max-height: 80vh; /* 👈 no ocupa toda la pantalla */
+
+        border-radius: 15px;
+        text-align: center;
+
+        overflow-y: auto; /* scroll interno */
+
+        z-index: 1;
+      }
+
+      /* Título */
+      h1 {
+        margin-bottom: 5px;
+      }
+
+      /* Subtítulo */
+      h3 {
+        margin-top: 0;
+        color: gray;
+      }
+
+      /* Inputs */
+      input,
+      select {
+        width: 90%;
+        padding: 8px;
+        margin: 10px 0;
+      }
+
+      /* Botón */
+      button {
+        background-color: #2d9205;
+        color: white;
+        border: none;
+        padding: 10px;
+        width: 95%;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+
+      /* Resultado */
+      #resultado {
+        margin-top: 15px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="contenedor">
+      <h1>Conexión Vital</h1>
+      <h3>Formulario de compatibilidad</h3>
+
+      <form id="formulario">
+        <input
+          type="text"
+          id="nombre"
+          placeholder="Nombre y Apellido"
+          required
+        />
+
+        <input type="number" id="edad" placeholder="Edad" required />
+
+        <input type="number" id="dni" placeholder="DNI" required />
+
+        <input type="number" id="peso" placeholder="Peso (kg)" required />
+
+        <!-- Sexo -->
+        <select id="sexo" required>
+          <option value="">Sexo</option>
+          <option value="hombre">Hombre</option>
+          <option value="mujer">Mujer</option>
+          <option value="otro">Otro</option>
+        </select>
+
+        <!-- Embarazo (solo si es mujer) -->
+        <div id="embarazoDiv" style="display: none">
+          <select id="embarazo">
+            <option value="">¿Está embarazada?</option>
+            <option value="no">No</option>
+            <option value="si">Sí</option>
+          </select>
+        </div>
+
+        <!-- Enfermedades -->
+        <select id="enfermedades" required>
+          <option value="">¿Tiene enfermedades de base?</option>
+          <option value="no">No</option>
+          <option value="si">Sí</option>
+        </select>
+
+        <input
+          type="text"
+          id="detalleEnfermedad"
+          placeholder="¿Cuál?"
+          style="display: none"
+        />
+
+        <!-- Tipo de sangre -->
+        <select id="sangre" required>
+          <option value="">Tipo de sangre</option>
+          <option>A+</option>
+          <option>A-</option>
+          <option>B+</option>
+          <option>B-</option>
+          <option>AB+</option>
+          <option>AB-</option>
+          <option>O+</option>
+          <option>O-</option>
+        </select>
+
+        <!-- Alcohol -->
+        <select id="alcohol" required>
+          <option value="">¿Consumió alcohol recientemente?</option>
+          <option value="no">No</option>
+          <option value="si">Sí</option>
+        </select>
+
+        <!-- Donaciones previas -->
+        <select id="donacion" required>
+          <option value="">¿Donó antes?</option>
+          <option value="no">No</option>
+          <option value="sangre">Sí, sangre</option>
+          <option value="organo">Sí, órgano</option>
+        </select>
+
+        <!-- Medicación -->
+        <select id="medicacion" required>
+          <option value="">¿Está bajo medicación o tratamiento?</option>
+          <option value="no">No</option>
+          <option value="si">Sí</option>
+        </select>
+
+        <input
+          type="text"
+          id="detalleMedicacion"
+          placeholder="¿Cuál?"
+          style="display: none"
+        />
+
+        <button type="submit">Evaluar compatibilidad</button>
+      </form>
+
+      <div id="resultado"></div>
+    </div>
+
+    <script>
+      document
+        .getElementById("formulario")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          let edad = document.getElementById("edad").value;
+          let peso = document.getElementById("peso").value;
+          let enfermedades = document.getElementById("enfermedades").value;
+          let alcohol = document.getElementById("alcohol").value;
+
+          let resultado = document.getElementById("resultado");
+
+          if (
+            edad >= 18 &&
+            edad <= 65 &&
+            peso >= 50 &&
+            enfermedades === "no" &&
+            alcohol === "no"
+          ) {
+            resultado.style.color = "green";
+            resultado.textContent = "✔ Apto para donar";
+          } else {
+            resultado.style.color = "red";
+            resultado.textContent = "✖ No apto para donar";
+          }
+        });
+    </script>
+  </body>
+</html>
+
+<script>
+  // Mostrar embarazo si es mujer
+  document.getElementById("sexo").addEventListener("change", function () {
+    let embarazoDiv = document.getElementById("embarazoDiv");
+    if (this.value === "mujer") {
+      embarazoDiv.style.display = "block";
+    } else {
+      embarazoDiv.style.display = "none";
+    }
+  });
+
+  // Mostrar detalle enfermedad
+  document
+    .getElementById("enfermedades")
+    .addEventListener("change", function () {
+      let campo = document.getElementById("detalleEnfermedad");
+      campo.style.display = this.value === "si" ? "block" : "none";
+    });
+
+  // Mostrar detalle medicación
+  document.getElementById("medicacion").addEventListener("change", function () {
+    let campo = document.getElementById("detalleMedicacion");
+    campo.style.display = this.value === "si" ? "block" : "none";
+  });
+
+  // Evaluación
+  document
+    .getElementById("formulario")
+    .addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      let edad = document.getElementById("edad").value;
+      let peso = document.getElementById("peso").value;
+      let enfermedades = document.getElementById("enfermedades").value;
+      let alcohol = document.getElementById("alcohol").value;
+      let medicacion = document.getElementById("medicacion").value;
+      let sexo = document.getElementById("sexo").value;
+      let embarazo = document.getElementById("embarazo").value;
+
+      let resultado = document.getElementById("resultado");
+
+      let motivos = [];
+
+      if (edad < 18 || edad > 65) motivos.push("Edad no permitida");
+      if (peso < 50) motivos.push("Peso insuficiente");
+      if (enfermedades === "si") motivos.push("Tiene enfermedades de base");
+      if (medicacion === "si") motivos.push("Está bajo medicación");
+      if (alcohol === "si") motivos.push("Consumió alcohol recientemente");
+      if (sexo === "mujer" && embarazo === "si")
+        motivos.push("Embarazo en curso");
+
+      if (motivos.length === 0) {
+        resultado.style.color = "green";
+        resultado.textContent = "✔ Apto para donar";
+      } else {
+        resultado.style.color = "red";
+        resultado.innerHTML = "✖ No apto:<br>" + motivos.join("<br>");
+      }
+    });
+</script>
+
+<script>
+  document
+    .getElementById("formulario")
+    .addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      let edad = parseInt(document.getElementById("edad").value);
+      let peso = parseFloat(document.getElementById("peso").value);
+      let enfermedades = document.getElementById("enfermedades").value;
+      let alcohol = document.getElementById("alcohol").value;
+      let medicacion = document.getElementById("medicacion").value;
+      let sexo = document.getElementById("sexo").value;
+      let embarazo = document.getElementById("embarazo").value;
+
+      let resultado = document.getElementById("resultado");
+      let botones = document.getElementById("botonesNav");
+
+      let motivos = [];
+
+      // Requisitos
+      if (edad < 18) motivos.push("Ser mayor de 18 años");
+      if (edad > 65) motivos.push("No superar los 65 años");
+      if (peso < 50) motivos.push("Pesar al menos 50 kg");
+      if (enfermedades === "si") motivos.push("No tener enfermedades de base");
+      if (medicacion === "si") motivos.push("No estar bajo medicación");
+      if (alcohol === "si")
+        motivos.push("No haber consumido alcohol recientemente");
+      if (sexo === "mujer" && embarazo === "si")
+        motivos.push("No estar embarazada");
+
+      // Resultado
+      if (motivos.length === 0) {
+        resultado.style.color = "green";
+        resultado.innerHTML = "✔ Apto para donar";
+
+        botones.style.display = "flex"; // 👈 mostrar botones
+      } else {
+        resultado.style.color = "red";
+        resultado.innerHTML =
+          "✖ No apto. Requisitos faltantes:<br><br>• " + motivos.join("<br>• ");
+
+        botones.style.display = "none"; // 👈 ocultar botones
+      }
+    });
+
+  // Funciones botones
+  function siguiente() {
+    alert("Avanzando...");
+  }
+
+  function anterior() {
+    alert("Volviendo...");
+  }
+</script>
+
+<div class="botones" id="botonesNav" style="display: none">
+  <button type="button" onclick="anterior()">⬅ Anterior</button>
+  <button type="button" onclick="siguiente()">Siguiente ➡</button>
+</div>
+
+<script>
+  if (!localStorage.getItem("sesion")) {
+    window.location.href = "login.html";
+  }
+
+  document.getElementById("formulario").addEventListener("submit", function () {
+    let email = localStorage.getItem("sesion");
+    let usuarios = JSON.parse(localStorage.getItem("usuarios") || "[]");
+    let idx = usuarios.findIndex((u) => u.email === email);
+    if (idx !== -1) {
+      usuarios[idx].formCompletado = true;
+      localStorage.setItem("usuarios", JSON.stringify(usuarios));
+    }
+    setTimeout(() => {
+      window.location.href = "community.html";
+    }, 2000);
+  });
+</script>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar Sesión</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <h2>Iniciar Sesión</h2>
+
+    <label>Email:</label>
+    <input type="email" id="email" />
+    <p id="errorEmail" style="color: red"></p>
+
+    <label>Contraseña:</label>
+    <input type="password" id="password" />
+    <p id="errorPassword" style="color: red"></p>
+
+    <button onclick="login()">Entrar</button>
+
+    <p>¿No tenés cuenta? <a href="register.html">Registrarse</a></p>
+
+    <p id="mensaje"></p>
+
+    <script>
+      function login() {
+        let email = document.getElementById("email").value;
+        let password = document.getElementById("password").value;
+
+        document.getElementById("errorEmail").innerText = "";
+        document.getElementById("errorPassword").innerText = "";
+
+        if (!email) {
+          document.getElementById("errorEmail").innerText = "Ingresá tu email";
+          return;
+        }
+        if (!password) {
+          document.getElementById("errorPassword").innerText = "Ingresá tu contraseña";
+          return;
+        }
+
+        let usuarios = JSON.parse(localStorage.getItem("usuarios") || "[]");
+        let usuario = usuarios.find((u) => u.email === email && u.password === password);
+
+        if (!usuario) {
+          document.getElementById("mensaje").innerText = "Email o contraseña incorrectos";
+          return;
+        }
+
+        localStorage.setItem("sesion", email);
+
+        if (usuario.formCompletado) {
+          window.location.href = "community.html";
+        } else {
+          window.location.href = "form.html";
+        }
+      }
+    </script>
+  </body>
+</html>

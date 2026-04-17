@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Comunidad Donantes</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="community.html" class="active">🏠 Home</a>
+      <a href="maps.html">🗺️ Maps</a>
+      <a href="hospitals.html">🏥 Hospital</a>
+      <a href="profile.html">👤 Profile</a>
+    </nav>
+
+    <h1>❤️ Comunidad de Donantes</h1>
+
+    <div class="stats">
+      <div>👥 Registrados: <span id="reg">120</span></div>
+      <div>🩸 Donantes: <span id="don">85</span></div>
+      <div>💚 Vidas salvadas: <span id="vidas">240</span></div>
+    </div>
+
+    <button onclick="toggleForm()">➕ Contar mi experiencia</button>
+
+    <div id="form" class="hidden">
+      <input id="nombre" placeholder="Tu nombre" />
+      <textarea id="texto" placeholder="Tu experiencia..."></textarea>
+      <input type="file" id="foto" />
+      <button onclick="agregarTestimonio()">Publicar</button>
+    </div>
+
+    <div id="feed"></div>
+
+    <h2>❓ Preguntas Frecuentes</h2>
+
+    <div class="faq">
+      <p><b>¿Duele donar?</b> No, es una molestia leve.</p>
+      <p><b>¿Cuánto tarda?</b> 10 a 20 minutos.</p>
+      <p><b>¿Cuántas vidas salvo?</b> Hasta 3.</p>
+    </div>
+
+    <input id="pregunta" placeholder="Hacer una pregunta..." />
+    <button onclick="responderIA()">Preguntar</button>
+    <p id="respuesta"></p>
+
+    <script src="../js/community.js"></script>
+  </body>
+</html>

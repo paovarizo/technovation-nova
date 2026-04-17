@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Centro de Urgencias</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="community.html">🏠 Home</a>
+      <a href="maps.html">🗺️ Maps</a>
+      <a href="hospitals.html" class="active">🏥 Hospital</a>
+      <a href="profile.html">👤 Profile</a>
+    </nav>
+
+    <h1>🚑 Centro de Urgencias</h1>
+
+    <div class="top">
+      <button onclick="filtrarCriticos()">⚠️ Ver urgencias</button>
+      <button onclick="mostrarTodos()">Ver todos</button>
+    </div>
+
+    <div id="notificaciones"></div>
+
+    <div id="pacientes"></div>
+
+    <!-- PANEL DE AYUDA MEJORADO -->
+    <div class="ayuda">
+      <h3>💚 ¿Cómo ayudar?</h3>
+      <p>
+        Podés donar sangre si sos mayor de 18 años, pesás más de 50kg y estás en
+        buen estado de salud.
+      </p>
+
+      <a
+        href="https://www.argentina.gob.ar/salud/donar-sangre/como-donar"
+        target="_blank"
+      >
+        <button class="btn-info">🩸 Cómo donar sangre</button>
+      </a>
+
+      <a
+        href="https://www.argentina.gob.ar/salud/incucai/donacion-organos"
+        target="_blank"
+      >
+        <button class="btn-info">
+          🫀 Información sobre donación de órganos
+        </button>
+      </a>
+    </div>
+
+    <script src="../js/hospitals.js"></script>
+  </body>
+</html>
